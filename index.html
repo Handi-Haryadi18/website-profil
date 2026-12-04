@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Website profil pribadi Handi — latihan HTML, CSS, dan JavaScript." />
+    <title>Handi — Website Profil</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#beranda">Handi</a>
+
+            <!-- Tombol menu hanya tampil di layar kecil -->
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-utama">
+                Menu
+            </button>
+
+            <nav class="site-nav" aria-label="Navigasi utama">
+                <ul id="menu-utama" class="nav-list">
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#keahlian">Keahlian</a></li>
+                    <li><a href="#proyek">Proyek</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="beranda" class="hero">
+            <div class="container">
+                <h1>Halo, saya Handi</h1>
+                <p class="lead">Pemula yang sedang belajar membangun website dengan HTML, CSS, dan JavaScript.</p>
+                <a class="button" href="#kontak">Hubungi saya</a>
+            </div>
+        </section>
+
+        <section id="tentang" class="section">
+            <div class="container">
+                <h2>Tentang saya</h2>
+                <p>Tulis perkenalan singkat tentang dirimu di sini: latar belakang, apa yang sedang dipelajari, dan tujuanmu.</p>
+            </div>
+        </section>
+
+        <section id="keahlian" class="section section-alt">
+            <div class="container">
+                <h2>Keahlian</h2>
+                <ul class="skill-list">
+                    <li>HTML semantik</li>
+                    <li>CSS dasar</li>
+                    <li>JavaScript dasar</li>
+                    <li>Git</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="proyek" class="section">
+            <div class="container">
+                <h2>Proyek</h2>
+                <div class="project-grid">
+                    <article class="card">
+                        <h3>Kartu profil</h3>
+                        <p>Halaman profil sederhana dengan HTML dan CSS.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Catatan cepat</h3>
+                        <p>Aplikasi catatan dengan JavaScript dan localStorage.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Latihan TypeScript</h3>
+                        <p>Interface dan fungsi dengan strict mode.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontak" class="section section-alt">
+            <div class="container">
+                <h2>Kontak</h2>
+                <p>Formulir ini hanya latihan: data divalidasi di browser dan <strong>tidak dikirim ke mana pun</strong>.</p>
+
+                <!-- novalidate: validasi ditangani js/main.js agar pesannya seragam -->
+                <form id="form-kontak" class="contact-form" novalidate>
+                    <div class="field">
+                        <label for="nama">Nama</label>
+                        <input id="nama" name="nama" type="text" autocomplete="name" aria-describedby="error-nama" />
+                        <p id="error-nama" class="field-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" aria-describedby="error-email" />
+                        <p id="error-email" class="field-error"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="pesan">Pesan</label>
+                        <textarea id="pesan" name="pesan" rows="5" aria-describedby="error-pesan"></textarea>
+                        <p id="error-pesan" class="field-error"></p>
+                    </div>
+
+                    <button class="button" type="submit">Kirim</button>
+                    <p id="status-form" class="form-status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 Handi — Latihan Volume 01</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

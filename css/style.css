@@ -1,0 +1,298 @@
+/* Palet warna: ubah di sini saja untuk mengganti tema */
+:root {
+    --bg: #f7f5f0;
+    --bg-alt: #ecebe4;
+    --surface: #ffffff;
+    --ink: #1f2a2e;
+    --muted: #4f5b62;
+    --primary: #0f5e5a;
+    --primary-hover: #0b4744;
+    --on-primary: #ffffff;
+    --border: #cfcac0;
+    --border-input: #7d786d;
+    --error: #b42318;
+    --success: #146c43;
+    --radius: 8px;
+    --max-width: 960px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.25;
+}
+
+a {
+    color: var(--primary);
+}
+
+/* Garis fokus jelas untuk pengguna keyboard */
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* ===== Header & navigasi ===== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.nav-toggle {
+    font: inherit;
+    padding: 0.4rem 0.9rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--border-input);
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.site-nav {
+    width: 100%;
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0 0;
+}
+
+.nav-list a {
+    display: block;
+    padding: 0.6rem 0;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-list a:hover {
+    color: var(--primary);
+}
+
+/* Menu disembunyikan di HP hanya jika JavaScript aktif (kelas .js dipasang oleh main.js) */
+.js .site-nav {
+    display: none;
+}
+
+.js .site-nav.is-open {
+    display: block;
+}
+
+/* ===== Hero ===== */
+.hero {
+    padding: 4rem 0 3rem;
+}
+
+.hero h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.lead {
+    margin: 0 0 1.5rem;
+    max-width: 40rem;
+    font-size: 1.15rem;
+    color: var(--muted);
+}
+
+.button {
+    display: inline-block;
+    font: inherit;
+    font-weight: 600;
+    padding: 0.7rem 1.4rem;
+    color: var(--on-primary);
+    background: var(--primary);
+    border: none;
+    border-radius: var(--radius);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: var(--primary-hover);
+}
+
+/* ===== Section umum ===== */
+.section {
+    padding: 3rem 0;
+}
+
+/* Beri jarak saat melompat lewat link menu, agar judul tidak tertutup header sticky */
+section[id] {
+    scroll-margin-top: 4rem;
+}
+
+.section-alt {
+    background: var(--bg-alt);
+}
+
+.section h2 {
+    margin-top: 0;
+}
+
+.skill-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-list li {
+    padding: 0.35rem 0.9rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+}
+
+/* Kartu proyek: 1 kolom di HP, otomatis bertambah di layar lebar */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.card p {
+    margin-bottom: 0;
+    color: var(--muted);
+}
+
+/* ===== Form kontak ===== */
+.contact-form {
+    display: grid;
+    gap: 1rem;
+    max-width: 36rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.field label {
+    font-weight: 600;
+}
+
+.field input,
+.field textarea {
+    font: inherit;
+    padding: 0.65rem 0.75rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border-input);
+    border-radius: var(--radius);
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+.field-error {
+    min-height: 1.25rem;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--error);
+}
+
+.contact-form .button {
+    justify-self: start;
+}
+
+.form-status {
+    min-height: 1.5rem;
+    margin: 0;
+    font-weight: 600;
+    color: var(--success);
+}
+
+/* ===== Footer ===== */
+.site-footer {
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+/* ===== Layar lebar (tablet & desktop) ===== */
+@media (min-width: 720px) {
+    .nav-toggle {
+        display: none;
+    }
+
+    .site-nav,
+    .js .site-nav {
+        display: block;
+        width: auto;
+    }
+
+    .nav-list {
+        display: flex;
+        gap: 1.5rem;
+        padding: 0;
+    }
+
+    .nav-list a {
+        padding: 0.25rem 0;
+    }
+
+    .hero {
+        padding: 6rem 0 4rem;
+    }
+}
