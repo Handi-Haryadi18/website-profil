@@ -16,6 +16,22 @@
     --max-width: 960px;
 }
 
+/* Mode gelap: cukup ganti nilai variabel, aturan lain otomatis ikut */
+body.dark {
+    --bg: #121a1c;
+    --bg-alt: #182326;
+    --surface: #1f2b2e;
+    --ink: #e6ebe9;
+    --muted: #a7b3b6;
+    --primary: #5ec4bb;
+    --primary-hover: #86d6cf;
+    --on-primary: #0b1f1d;
+    --border: #34474b;
+    --border-input: #7b9094;
+    --error: #ff8a80;
+    --success: #6fd39b;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -79,7 +95,13 @@ a {
     text-decoration: none;
 }
 
-.nav-toggle {
+.header-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.nav-toggle,
+.theme-toggle {
     font: inherit;
     padding: 0.4rem 0.9rem;
     color: var(--ink);
@@ -87,6 +109,12 @@ a {
     border: 1px solid var(--border-input);
     border-radius: var(--radius);
     cursor: pointer;
+}
+
+.theme-toggle[aria-pressed="true"] {
+    color: var(--on-primary);
+    background: var(--primary);
+    border-color: var(--primary);
 }
 
 .site-nav {
@@ -206,8 +234,55 @@ section[id] {
 }
 
 .card p {
-    margin-bottom: 0;
     color: var(--muted);
+}
+
+/* ===== Filter & tag proyek ===== */
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter-button {
+    font: inherit;
+    padding: 0.35rem 0.9rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border-input);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+/* Tombol aktif ditandai warna DAN huruf tebal, tidak hanya warna */
+.filter-button[aria-pressed="true"] {
+    color: var(--on-primary);
+    background: var(--primary);
+    border-color: var(--primary);
+    font-weight: 600;
+}
+
+.filter-info {
+    margin: 0.75rem 0 1rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.tag-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.tag-list li {
+    padding: 0.1rem 0.6rem;
+    font-size: 0.8rem;
+    color: var(--ink);
+    background: var(--bg-alt);
+    border-radius: 999px;
 }
 
 /* ===== Form kontak ===== */
@@ -274,6 +349,16 @@ section[id] {
 @media (min-width: 720px) {
     .nav-toggle {
         display: none;
+    }
+
+    /* Di layar lebar, tombol tema dipindah ke paling kanan setelah menu */
+    .header-actions {
+        order: 2;
+        margin-left: 1.5rem;
+    }
+
+    .site-nav {
+        margin-left: auto;
     }
 
     .site-nav,

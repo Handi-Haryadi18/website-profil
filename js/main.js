@@ -89,3 +89,68 @@ form.addEventListener("input", (event) => {
         validasiInput(event.target);
     }
 });
+
+// ===== Mode gelap (class "dark" pada body) =====
+const tombolTema = document.querySelector(".theme-toggle");
+const KUNCI_TEMA = "tema";
+
+function aturTema(gelap) {
+    document.body.classList.toggle("dark", gelap);
+    tombolTema.setAttribute("aria-pressed", String(gelap));
+}
+
+// localStorage bisa diblokir browser, jadi dibungkus try...catch
+function bacaTemaTersimpan() {
+    try {
+        return localStorage.getItem(KUNCI_TEMA);
+    } catch {
+        return null;
+    }
+}
+
+function simpanTema(gelap) {
+    try {
+        localStorage.setItem(KUNCI_TEMA, gelap ? "gelap" : "terang");
+    } catch {
+        // Gagal menyimpan tidak masalah: tema tetap berganti untuk sesi ini
+    }
+}
+
+aturTema(bacaTemaTersimpan() === "gelap");
+
+tombolTema.addEventListener("click", () => {
+    const gelap = !document.body.classList.contains("dark");
+    aturTema(gelap);
+    simpanTema(gelap);
+});
+
+// ===== Filter proyek berdasarkan tag =====
+const grupFilter = document.querySelector(".filter-group");
+const tombolFilter = grupFilter.querySelectorAll(".filter-button");
+const kartuProyek = document.querySelectorAll(".project-grid .card");
+const infoFilter = document.querySelector("#info-filter");
+
+function terapkanFilter(tag) {
+    let jumlahTampil = 0;
+
+    for (const kartu of kartuProyek) {
+        const daftarTag = kartu.dataset.tags.split(" ");
+        const cocok = tag === "semua" || daftarTag.includes(tag);
+        kartu.hidden = !cocok;
+        if (cocok) jumlahTampil += 1;
+    }
+
+    for (const tombol of tombolFilter) {
+        tombol.setAttribute("aria-pressed", String(tombol.dataset.filter === tag));
+    }
+
+    infoFilter.textContent = `Menampilkan ${jumlahTampil} dari ${kartuProyek.length} proyek.`;
+}
+
+grupFilter.addEventListener("click", (event) => {
+    const tombol = event.target.closest(".filter-button");
+    if (tombol) terapkanFilter(tombol.dataset.filter);
+});
+
+grupFilter.hidden = false;
+terapkanFilter("semua");

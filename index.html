@@ -14,10 +14,15 @@
         <div class="container header-inner">
             <a class="brand" href="#beranda">Handi</a>
 
-            <!-- Tombol menu hanya tampil di layar kecil -->
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-utama">
-                Menu
-            </button>
+            <div class="header-actions">
+                <!-- aria-pressed menandai apakah mode gelap sedang aktif -->
+                <button class="theme-toggle" type="button" aria-pressed="false">Mode gelap</button>
+
+                <!-- Tombol menu hanya tampil di layar kecil -->
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-utama">
+                    Menu
+                </button>
+            </div>
 
             <nav class="site-nav" aria-label="Navigasi utama">
                 <ul id="menu-utama" class="nav-list">
@@ -61,18 +66,42 @@
         <section id="proyek" class="section">
             <div class="container">
                 <h2>Proyek</h2>
+
+                <!-- Disembunyikan dulu; main.js menampilkannya karena filter butuh JavaScript -->
+                <div class="filter-group" role="group" aria-label="Filter proyek berdasarkan tag" hidden>
+                    <button class="filter-button" type="button" data-filter="semua" aria-pressed="true">Semua</button>
+                    <button class="filter-button" type="button" data-filter="html" aria-pressed="false">HTML</button>
+                    <button class="filter-button" type="button" data-filter="css" aria-pressed="false">CSS</button>
+                    <button class="filter-button" type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
+                    <button class="filter-button" type="button" data-filter="typescript" aria-pressed="false">TypeScript</button>
+                </div>
+                <p id="info-filter" class="filter-info" aria-live="polite"></p>
+
+                <!-- data-tags: daftar tag dipisah spasi, huruf kecil, harus sama dengan data-filter -->
                 <div class="project-grid">
-                    <article class="card">
+                    <article class="card" data-tags="html css">
                         <h3>Kartu profil</h3>
                         <p>Halaman profil sederhana dengan HTML dan CSS.</p>
+                        <ul class="tag-list">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                        </ul>
                     </article>
-                    <article class="card">
+                    <article class="card" data-tags="html css javascript">
                         <h3>Catatan cepat</h3>
                         <p>Aplikasi catatan dengan JavaScript dan localStorage.</p>
+                        <ul class="tag-list">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
                     </article>
-                    <article class="card">
+                    <article class="card" data-tags="typescript">
                         <h3>Latihan TypeScript</h3>
                         <p>Interface dan fungsi dengan strict mode.</p>
+                        <ul class="tag-list">
+                            <li>TypeScript</li>
+                        </ul>
                     </article>
                 </div>
             </div>
